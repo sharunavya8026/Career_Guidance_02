@@ -1,0 +1,462 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Result Container */
+.result-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f7ff 100%);
+  padding: 40px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Congratulations Section */
+.congrats-section {
+  text-align: center;
+  margin-bottom: 50px;
+  animation: slideDown 0.6s ease-out;
+}
+
+.congrats-section h1 {
+  font-size: 3rem;
+  color: #2d1b4e;
+  margin-bottom: 10px;
+  animation: bounce 1s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.congrats-section p {
+  font-size: 1.3rem;
+  color: #6d5edb;
+  font-weight: 600;
+}
+
+/* Score Card */
+.score-card {
+  max-width: 500px;
+  margin: 0 auto 50px;
+  background: linear-gradient(135deg, #6d5edb 0%, #5d4ed0 100%);
+  border-radius: 16px;
+  padding: 50px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(109, 94, 246, 0.3);
+  animation: scaleIn 0.6s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.score-content {
+  color: white;
+}
+
+.score-label {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.score-value {
+  font-size: 4rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Recommendations Section */
+.recommendations-section {
+  max-width: 1000px;
+  margin: 50px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.recommendation-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(109, 94, 246, 0.12);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recommendation-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(109, 94, 246, 0.2);
+}
+
+.rec-label {
+  font-size: 0.9rem;
+  color: #999;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.rec-value {
+  font-size: 1.8rem;
+  color: #2d1b4e;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.degrees-list,
+.careers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.degree-tag,
+.career-item {
+  display: inline-block;
+  background: #f8f7ff;
+  color: #6d5edb;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-left: 4px solid #6d5edb;
+}
+
+.career-item {
+  text-align: left;
+  color: #2d1b4e;
+  border-left: none;
+  padding-left: 0;
+}
+
+/* Strength Section */
+.strength-section {
+  max-width: 1000px;
+  margin: 50px auto;
+  animation: fadeInUp 0.7s ease-out;
+}
+
+.strength-section h2 {
+  font-size: 2rem;
+  color: #2d1b4e;
+  margin-bottom: 30px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.strength-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.strength-card {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(109, 94, 246, 0.12);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.7s ease-out;
+}
+
+.strength-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(109, 94, 246, 0.15);
+}
+
+.strength-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.strength-header h4 {
+  font-size: 1.1rem;
+  color: #2d1b4e;
+  font-weight: 600;
+}
+
+.strength-percent {
+  font-size: 1.3rem;
+  color: #6d5edb;
+  font-weight: 700;
+}
+
+.strength-bar {
+  width: 100%;
+  height: 8px;
+  background: #e8e7f5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6d5edb 0%, #8b7ee8 100%);
+  transition: width 0.8s ease-out;
+  border-radius: 10px;
+}
+
+/* Next Steps Section */
+.next-steps-section {
+  max-width: 1200px;
+  margin: 60px auto;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.next-steps-section h2 {
+  font-size: 2rem;
+  color: #2d1b4e;
+  margin-bottom: 40px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.next-steps-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.step-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(109, 94, 246, 0.12);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.step-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 40px rgba(109, 94, 246, 0.2);
+}
+
+.step-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.step-card h4 {
+  font-size: 1.3rem;
+  color: #2d1b4e;
+  font-weight: 700;
+}
+
+.step-card p {
+  font-size: 0.95rem;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+.step-button {
+  background: linear-gradient(135deg, #6d5edb 0%, #5d4ed0 100%);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.step-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(109, 94, 246, 0.3);
+}
+
+/* Action Buttons */
+.action-buttons {
+  max-width: 1000px;
+  margin: 60px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  animation: fadeInUp 0.9s ease-out;
+}
+
+.action-button {
+  padding: 14px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  min-width: 150px;
+}
+
+.action-button.primary {
+  background: linear-gradient(135deg, #6d5edb 0%, #5d4ed0 100%);
+  color: white;
+  box-shadow: 0 8px 20px rgba(109, 94, 246, 0.3);
+}
+
+.action-button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(109, 94, 246, 0.4);
+}
+
+.action-button.secondary {
+  background: #f0eef8;
+  color: #6d5edb;
+  border: 2px solid #6d5edb;
+}
+
+.action-button.secondary:hover {
+  background: #e8e7f5;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(109, 94, 246, 0.2);
+}
+
+.action-button.outline {
+  background: transparent;
+  color: #6d5edb;
+  border: 2px solid #ccc;
+}
+
+.action-button.outline:hover {
+  border-color: #6d5edb;
+  background: #f8f7ff;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .result-container {
+    padding: 20px 15px;
+  }
+
+  .congrats-section h1 {
+    font-size: 2.2rem;
+  }
+
+  .score-card {
+    padding: 30px;
+  }
+
+  .score-value {
+    font-size: 3rem;
+  }
+
+  .recommendations-section,
+  .next-steps-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .strength-cards {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .result-container {
+    padding: 15px 10px;
+  }
+
+  .congrats-section h1 {
+    font-size: 1.8rem;
+  }
+
+  .congrats-section p {
+    font-size: 1.1rem;
+  }
+
+  .score-card {
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+
+  .score-value {
+    font-size: 2.5rem;
+  }
+
+  .strength-section h2,
+  .next-steps-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .recommendation-card,
+  .step-card {
+    padding: 20px;
+  }
+
+  .rec-value {
+    font-size: 1.4rem;
+  }
+
+  .step-icon {
+    font-size: 2.2rem;
+  }
+
+  .step-card h4 {
+    font-size: 1.1rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-button {
+    width: 100%;
+    padding: 12px 20px;
+  }
+}

@@ -1,0 +1,117 @@
+/* Test History Sidebar CSS */
+.test-history-container {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(109, 94, 246, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.test-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0eef8;
+}
+
+.test-history-header h3 {
+  font-size: 1.3rem;
+  color: #2d1b4e;
+  margin: 0;
+  font-weight: 700;
+}
+
+.view-all-btn {
+  background: transparent;
+  color: #6d5edb;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: all 0.3s ease;
+}
+
+.view-all-btn:hover {
+  color: #5d4ed0;
+  text-decoration: underline;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history-list::-webkit-scrollbar-track {
+  background: #f0eef8;
+  border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: #d8d5ed;
+  border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover {
+  background: #c8c0e0;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 24px 16px;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.history-empty p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.history-empty p:first-child {
+  font-weight: 600;
+  color: #6d5edb;
+}
+
+.clear-all-btn {
+  width: 100%;
+  padding: 12px;
+  background: #fef2f2;
+  color: #ef4444;
+  border: 2px solid #fed7d7;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.clear-all-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .test-history-container {
+    position: relative;
+    top: 0;
+    margin-top: 24px;
+  }
+}

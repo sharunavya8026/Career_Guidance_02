@@ -1,0 +1,152 @@
+/* Govt Colleges in Chennai styles */
+
+.govt-colleges-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f7ff 100%);
+  padding: 40px 24px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.govt-header {
+  max-width: 1200px;
+  margin: 0 auto 28px;
+  text-align: left;
+}
+
+.govt-header h1 {
+  font-size: 2rem;
+  color: #1f2937;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.govt-header .subtitle {
+  color: #6b7280;
+  margin: 0 0 18px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search input {
+  padding: 12px 16px;
+  min-width: 260px;
+  border-radius: 999px;
+  border: none;
+  box-shadow: 0 8px 25px rgba(16, 24, 40, 0.06);
+}
+
+.filter select {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e9e6ff;
+  background: white;
+}
+
+.govt-grid {
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.college-card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(99,102,241,0.06);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.college-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(99,102,241,0.14);
+}
+
+.card-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.card-icon {
+  background: linear-gradient(135deg,#ede9fe,#f3f0ff);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.college-name {
+  font-size: 1.05rem;
+  margin: 0;
+  color: #111827;
+}
+
+.college-body {
+  margin-top: 12px;
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+.college-address,
+.college-courses,
+.college-facilities {
+  margin: 8px 0;
+}
+
+.card-footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.college-email {
+  color: #6d28d9;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.govt-pagination {
+  max-width: 1200px;
+  margin: 8px auto 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.pagination-controls button {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: white;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+  cursor: pointer;
+}
+
+.pagination-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  font-weight: 600;
+  color: #374151;
+}
+
+@media (max-width: 1024px) {
+  .govt-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .govt-grid { grid-template-columns: 1fr; }
+  .controls { flex-direction: column; align-items: stretch; }
+  .search input { width: 100%; }
+}

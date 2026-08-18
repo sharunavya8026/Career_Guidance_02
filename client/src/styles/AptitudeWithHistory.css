@@ -1,0 +1,36 @@
+/* Aptitude Page with History Layout CSS */
+.aptitude-page-with-history {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 24px;
+  padding: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f7ff 100%);
+  min-height: 100vh;
+}
+
+.aptitude-main-content {
+  min-width: 0;
+}
+
+.aptitude-sidebar {
+  min-height: 400px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .aptitude-page-with-history {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .aptitude-sidebar {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .aptitude-page-with-history {
+    padding: 15px;
+    gap: 15px;
+  }
+}

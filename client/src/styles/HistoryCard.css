@@ -1,0 +1,127 @@
+/* History Card CSS */
+.history-card {
+  background: linear-gradient(135deg, #f8f7ff 0%, #f0eef8 100%);
+  border: 2px solid #e8e7f5;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.history-card:hover {
+  border-color: #6d5edb;
+  box-shadow: 0 6px 16px rgba(109, 94, 246, 0.15);
+  transform: translateY(-2px);
+}
+
+.history-card-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  position: relative;
+}
+
+.history-score-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 4px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: white;
+}
+
+.history-score-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.history-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2d1b4e;
+  margin: 0;
+}
+
+.history-card-date {
+  font-size: 0.8rem;
+  color: #999;
+  margin: 2px 0;
+}
+
+.history-card-stream {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 2px 0;
+}
+
+.history-card-stream strong {
+  color: #6d5edb;
+  font-weight: 600;
+}
+
+.history-delete-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fed7d7;
+  color: #ef4444;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.history-delete-btn:hover {
+  background: #fca5a5;
+  transform: scale(1.1);
+}
+
+.history-card-arrow {
+  color: #6d5edb;
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.history-card:hover .history-card-arrow {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .history-card {
+    padding: 10px;
+  }
+
+  .history-score-circle {
+    width: 48px;
+    height: 48px;
+  }
+
+  .history-card-title {
+    font-size: 0.9rem;
+  }
+
+  .history-delete-btn {
+    width: 20px;
+    height: 20px;
+  }
+}
