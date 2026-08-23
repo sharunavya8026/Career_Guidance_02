@@ -1,10 +1,19 @@
 const express = require('express');
+const Scholarship = require('../models/Scholarship');
+
 const router = express.Router();
 
-const scholarships = [
-  { id: 1, name: 'National Scholarship', eligibility: 'Merit-based', lastDate: '30 Aug 2026', requiredDocuments: ['Aadhaar', 'Income Certificate'], officialWebsite: 'https://example.org' },
-  { id: 2, name: 'Minority Welfare Scholarship', eligibility: 'Minority students', lastDate: '15 Sep 2026', requiredDocuments: ['Marksheet', 'Caste Certificate'], officialWebsite: 'https://example.org' },
-];
+router.get('/', async (req, res) => {
+  try {
+    const scholarships = await Scholarship.find();
+    res.json(scholarships);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch scholarships'
+    });
+  }
+});
 
-router.get('/', (req, res) => res.json(scholarships));
 module.exports = router;

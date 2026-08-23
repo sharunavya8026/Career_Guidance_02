@@ -1,3 +1,5 @@
+import webbrowser
+import os
 from flask import Flask, request, jsonify
 
 app = Flask(__name__)
@@ -28,5 +30,36 @@ def recommend():
         'explanation': f'Best stream is {stream} based on aptitude {aptitude_score}, marks {marks}, interests {interests}, and skills {skills}.'
     })
 
+@app.route('/', methods=['GET'])
+def health():
+    return jsonify({
+        'status': 'AI Recommendation Service is running',
+        'version': '1.0.0',
+        'endpoint': '/recommend'
+    })
+
+def print_header():
+    os.system('cls' if os.name == 'nt' else 'clear')
+    print('\n' + '='*60)
+    print('🤖 AI CAREER RECOMMENDATION SERVICE STARTED')
+    print('='*60)
+    print('\n✅ Service running successfully!\n')
+    print(f'💡 Base URL:        http://localhost:8000')
+    print(f'🔬 API Endpoint:    http://localhost:8000/recommend')
+    print(f'❤️  Health Check:   http://localhost:8000/\n')
+    print('='*60)
+    print('\n💡 Tip: Send POST request to http://localhost:8000/recommend')
+    print('   with aptitudeScore, marks, interests, and skills\n')
+    print('='*60 + '\n')
+
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8000)
+    print_header()
+    
+    # Auto-open browser to health endpoint
+    try:
+        webbrowser.open('http://localhost:8000/')
+        print('🌐 Browser opened automatically!\n')
+    except Exception as e:
+        print(f'⚠️  Could not auto-open browser. Please open manually.\n')
+    
+    app.run(host='0.0.0.0', port=8000, debug=False)

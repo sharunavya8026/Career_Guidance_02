@@ -1,25 +1,44 @@
-import React from 'react';
-
-const scholarships = [
-  { name: 'National Scholarship', eligibility: 'Merit-based', lastDate: '30 Aug 2026', docs: ['Aadhaar', 'Income Certificate'], website: 'https://example.org' },
-  { name: 'Minority Welfare Scholarship', eligibility: 'Minority students', lastDate: '15 Sep 2026', docs: ['Marksheet', 'Caste Certificate'], website: 'https://example.org' },
-];
+import React, { useEffect, useState } from 'react';
+import { getScholarships } from '../services/api';
 
 function ScholarshipsPage() {
+  const [scholarships, setScholarships] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const loadScholarships = async () => {
+      try {
+        const response = await getScholarships();
+        setScholarships(response.data);
+      } catch (requestError) {
+        setError('Unable to load scholarships. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadScholarships();
+  }, []);
+
   return (
     <div style={{ padding: '24px' }}>
       <h2>Scholarship Portal</h2>
-      <div style={styles.grid}>
-        {scholarships.map((item) => (
-          <div key={item.name} style={styles.card}>
-            <h3>{item.name}</h3>
-            <p><strong>Eligibility:</strong> {item.eligibility}</p>
-            <p><strong>Last Date:</strong> {item.lastDate}</p>
-            <p><strong>Documents:</strong> {item.docs.join(', ')}</p>
-            <a href={item.website} target="_blank" rel="noreferrer">Official Website</a>
+      {loading && <p>Loading scholarships...</p>}
+      {error && <p>{error}</p>}
+      {!loading && !error && (
+        <div style={styles.grid}>
+          {scholarships.map((item) => (
+            <div key={item.id || item.name} style={styles.card}>
+              <h3>{item.name}</h3>
+              <p><strong>Eligibility:</strong> {item.eligibility}</p>
+              <p><strong>Last Date:</strong> {item.lastDate}</p>
+              <p><strong>Documents:</strong> {item.documents.join(', ')}</p>
+              <a href={item.officialWebsite} target="_blank" rel="noreferrer">Official Website</a>
+            </div>
+          ))}
           </div>
-        ))}
-      </div>
+      )}
     </div>
   );
 }

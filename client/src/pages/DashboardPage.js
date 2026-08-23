@@ -59,7 +59,7 @@ function DashboardPage() {
       icon: '📰',
       color: '#ec4899',
       lightColor: '#fce7f3',
-      path: '/study',
+      path: '/latest-news',
     },
   ];
 

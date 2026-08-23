@@ -37,7 +37,10 @@ function RegisterPage() {
       toast.success('Registration successful. Please login.');
       navigate('/login');
     } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Registration failed';
+      const errorMessage = error.response?.data?.message
+        || (error.request
+          ? 'Cannot connect to the server. Start the backend on http://localhost:5000 and try again.'
+          : 'Registration failed. Please try again.');
       setMessage(errorMessage);
       toast.error(errorMessage);
     } finally {

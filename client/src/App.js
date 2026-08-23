@@ -21,6 +21,7 @@ import ChatbotPage from './pages/ChatbotPage';
 import AdminPage from './pages/AdminPage';
 import CareerInterestTestPage from './pages/CareerInterestTestPage';
 import ProtectedRoute from './components/ProtectedRoute';
+import LatestNewsPage from './pages/LatestNewsPage';
 
 function App() {
   return (
@@ -50,6 +51,7 @@ function App() {
         <Route path="/study" element={<ProtectedRoute><StudyPage /></ProtectedRoute>} />
         <Route path="/chatbot" element={<ProtectedRoute><ChatbotPage /></ProtectedRoute>} />
         <Route path="/admin" element={<AdminPage />} />
+        <Route path="/latest-news" element={<ProtectedRoute><LatestNewsPage /></ProtectedRoute>} />
       </Routes>
     </div>
   );

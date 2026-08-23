@@ -22,6 +22,7 @@ export const getRecommendations = (payload) => api.post('/recommendations', payl
 export const getColleges = () => api.get('/colleges');
 export const getCourses = () => api.get('/courses');
 export const getScholarships = () => api.get('/scholarships');
+export const getNews = () => api.get('/news');
 export const getNotifications = () => api.get('/notifications');
 export const getAdminAnalytics = () => api.get('/admin/analytics');
 

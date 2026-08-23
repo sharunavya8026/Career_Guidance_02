@@ -22,6 +22,7 @@ app.use('/api/recommendations', require('./routes/recommendationRoutes'));
 app.use('/api/colleges', require('./routes/collegeRoutes'));
 app.use('/api/courses', require('./routes/courseRoutes'));
 app.use('/api/scholarships', require('./routes/scholarshipRoutes'));
+app.use('/api/news', require('./routes/newsRoutes'));
 app.use('/api/notifications', require('./routes/notificationRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 
